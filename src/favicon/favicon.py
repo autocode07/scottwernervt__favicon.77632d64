@@ -63,8 +63,6 @@ def get(url, headers=None):
     icons = set()
 
     default_icon = default(response.url, headers)
-    if default_icon:
-        icons.add(default_icon)
 
     link_icons = tags(response.url, response.text)
     if link_icons:
