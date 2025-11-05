@@ -175,16 +175,16 @@ def dimensions(tag):
     """
     sizes = tag.get('sizes', '')
     if sizes and sizes != 'any':
-        size = sizes.split(' ')  # '16x16 32x32 64x64'
-        size.sort(reverse=True)
-        width, height = re.split(r'[x\xd7]', size[0])
-    else:
         filename = tag.get('href') or tag.get('content')
         size = SIZE_RE.search(filename)
         if size:
             width, height = size.group('width'), size.group('height')
         else:
             width, height = '0', '0'
+    else:
+        size = sizes.split(' ')  # '16x16 32x32 64x64'
+        size.sort(reverse=True)
+        width, height = re.split(r'[x\xd7]', size[0])
 
     # repair bad html attribute values: sizes='192x192+'
     width = ''.join(c for c in width if c.isdigit())
