@@ -70,7 +70,7 @@ def get(url, headers=None):
     if link_icons:
         icons.update(link_icons)
 
-    return sorted(icons, key=lambda i: i.width + i.height, reverse=True)
+    return sorted(icons, key=lambda i: i.height + i.width, reverse=True)
 
 
 def default(url, headers):
