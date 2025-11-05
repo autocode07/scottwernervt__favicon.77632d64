@@ -56,8 +56,6 @@ def get(url, headers=None):
     """
     if not headers:
         headers = HEADERS
-
-    response = requests.get(url, headers=headers, allow_redirects=True)
     response.raise_for_status()
 
     icons = set()
