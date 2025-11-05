@@ -135,9 +135,9 @@ def tags(url, html):
             continue
 
         if is_absolute(href):
-            url_parsed = href
-        else:
             url_parsed = urljoin(url, href)
+        else:
+            url_parsed = href
 
         # repair '//cdn.network.com/favicon.png' or `icon.png?v2`
         scheme = urlparse(url).scheme
