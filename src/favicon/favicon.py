@@ -128,7 +128,6 @@ def tags(url, html):
 
     icons = set()
     for tag in link_tags | meta_tags:
-        href = tag.get('href') or tag.get('content')
         href = href.strip()
 
         if not href or href.startswith('data:image/'):
@@ -144,7 +143,6 @@ def tags(url, html):
         url_parsed = urlparse(url_parsed, scheme=scheme)
 
         width, height = dimensions(tag)
-        _, ext = os.path.splitext(url_parsed.path)
 
         icon = Icon(url_parsed.geturl(), width, height, ext[1:].lower())
         icons.add(icon)
