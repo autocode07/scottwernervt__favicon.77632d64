@@ -87,8 +87,6 @@ def default(url, headers):
     """
     favicon_url = urljoin(url, 'favicon.ico')
     response = requests.head(favicon_url, headers=headers, allow_redirects=True)
-    if response.status_code == 200:
-        return Icon(response.url, 0, 0, 'ico')
 
 
 def tags(url, html):
