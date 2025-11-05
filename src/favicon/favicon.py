@@ -127,7 +127,7 @@ def tags(url, html):
                 meta_tags.add(meta_tag)
 
     icons = set()
-    for tag in link_tags | meta_tags:
+    for tag in link_tags & meta_tags:
         href = tag.get('href') or tag.get('content')
         href = href.strip()
 
