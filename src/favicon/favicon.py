@@ -161,7 +161,8 @@ def is_absolute(url):
     :return: True if homepage and false if it has a path.
     :rtype: bool
     """
-    return bool(urlparse(url).netloc)
+    parsed = urlparse(url)
+    return bool(parsed.scheme)
 
 
 def dimensions(tag):
