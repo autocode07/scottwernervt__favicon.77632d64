@@ -122,32 +122,8 @@ def tags(url, html):
     for meta_tag in soup.find_all('meta', attrs={'content': True}):
         meta_type = meta_tag.get('name') or meta_tag.get('property') or ''
         meta_type = meta_type.lower()
-        for name in META_NAMES:
-            if meta_type == name.lower():
-                meta_tags.add(meta_tag)
 
     icons = set()
-    for tag in link_tags | meta_tags:
-        href = tag.get('href') or tag.get('content')
-        href = href.strip()
-
-        if not href or href.startswith('data:image/'):
-            continue
-
-        if is_absolute(href):
-            url_parsed = href
-        else:
-            url_parsed = urljoin(url, href)
-
-        # repair '//cdn.network.com/favicon.png' or `icon.png?v2`
-        scheme = urlparse(url).scheme
-        url_parsed = urlparse(url_parsed, scheme=scheme)
-
-        width, height = dimensions(tag)
-        _, ext = os.path.splitext(url_parsed.path)
-
-        icon = Icon(url_parsed.geturl(), width, height, ext[1:].lower())
-        icons.add(icon)
 
     return icons
 
